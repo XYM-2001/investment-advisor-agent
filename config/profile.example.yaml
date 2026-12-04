@@ -1,0 +1,76 @@
+# Copy this file to config/profile.yaml (gitignored) and customize with your details.
+# Never commit config/profile.yaml to version control.
+
+birth_year: 1992
+retirement_year: 2057
+filing_status: single # single | married_filing_jointly | married_filing_separately | head_of_household
+federal_marginal_bracket: 0.24
+magi_estimate: 140000 # Used only to flag Roth IRA direct contribution phase-outs
+state: CA
+risk_tolerance: moderate # conservative | moderate | aggressive
+
+# Household target allocation (must sum to 1.0)
+target_allocation:
+  us_stock: 0.60
+  intl_stock: 0.25
+  bonds: 0.15
+
+# 5/25 rebalancing bands: trigger when abs drift >= 5% OR relative drift >= 25% of target
+rebalance_bands:
+  absolute_pct: 5.0
+  relative_pct: 25.0
+
+emergency_fund_note: "6 months living expenses kept in HYSA outside investment accounts."
+
+# Map your accounts so CSV auto-import & analytics classify each account correctly.
+accounts:
+  fidelity-taxable:
+    label: "Taxable"
+    institution: "fidelity"
+    account_type: "taxable" # taxable | roth_ira | 401k
+    account_number_match: "Z12345678" # Account Number or Name substring from CSV
+    annual_contribution_plan: 12000
+    ytd_contributions: 0
+  vanguard-roth:
+    label: "Roth IRA"
+    institution: "vanguard"
+    account_type: "roth_ira"
+    account_number_match: "87654321"
+    funding_method: "direct" # direct | backdoor_roth | mega_backdoor_roth
+    annual_contribution_plan: 7500
+    ytd_contributions: 0
+  vanguard-401k:
+    label: "401k"
+    institution: "vanguard"
+    account_type: "401k"
+    account_number_match: "99887766"
+    annual_contribution_plan: 24500
+    ytd_contributions: 0
+    employer_match_annual_target: 6000
+    employer_match_ytd: 0
+    # Optional list of tickers available in your 401(k) plan menu
+    fund_menu:
+      - VFIAX
+      - VEXAX
+      - VTIAX
+      - VBTLX
+      - VFFVX
+    # How each asset class is split across your 401(k) funds (used for the 401(k) Target Fund Mix)
+    fund_split:
+      us_stock: {VFIAX: 0.80, VEXAX: 0.20}
+      intl_stock: {VTIAX: 1.0}
+      bonds: {VBTLX: 1.0}
+
+tlh:
+  min_loss_dollars: 1000.0
+  min_loss_pct: 5.0
+
+# Optional watchlist tickers (non-index research runs only on individual stocks, sector ETFs, and watchlist)
+watchlist: []
+
+# Investment Policy Statement (IPS) rules verified by the Critic agent
+ips_rules:
+  - "No single stock > 5% of total household portfolio"
+  - "No leveraged or inverse ETFs"
+  - "Keep weighted portfolio expense ratio <= 0.15%"
+  - "Rebalance via new contributions first, then tax-advantaged trades; avoid taxable sells unless necessary"

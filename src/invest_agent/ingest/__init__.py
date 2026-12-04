@@ -1,0 +1,1 @@
+"""Portfolio ingestion providers (CSV primary, Plaid optional)."""

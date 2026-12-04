@@ -1,0 +1,116 @@
+name: Weekly Portfolio Report
+
+on:
+  schedule:
+    # Sundays at 8:30 AM PST (16:30 UTC; 9:30 AM during PDT)
+    - cron: "30 16 * * 0"
+  workflow_dispatch:
+    inputs:
+      no_llm:
+        description: "Run deterministic report without Gemini API ($0)"
+        required: false
+        default: false
+        type: boolean
+      refresh_plaid:
+        description: "Call Plaid /investments/refresh before syncing holdings"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: invest-agent-weekly
+  cancel-in-progress: false
+
+jobs:
+  weekly-report:
+    runs-on: ubuntu-latest
+    env:
+      LLM_BACKEND: gemini_api
+      CHEAP_MODEL: gemini-3.8-flash
+      STRONG_MODEL: gemini-3.8-flash
+      LLM_SHARE_DOLLARS: "false"
+      LLM_MAX_CALLS_PER_RUN: "6"
+      RESEARCH_MAX_TICKERS: "3"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      PLAID_CLIENT_ID: ${{ secrets.PLAID_CLIENT_ID }}
+      PLAID_SECRET: ${{ secrets.PLAID_SECRET }}
+      PLAID_ENV: ${{ secrets.PLAID_ENV }}
+      PLAID_ACCESS_TOKEN_FIDELITY: ${{ secrets.PLAID_ACCESS_TOKEN_FIDELITY }}
+      PLAID_ACCESS_TOKEN_VANGUARD: ${{ secrets.PLAID_ACCESS_TOKEN_VANGUARD }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_TO: ${{ secrets.SMTP_TO }}
+      IMAP_SCAN_BROKER_EMAILS: "true"
+      STATE_ENCRYPTION_KEY: ${{ secrets.STATE_ENCRYPTION_KEY }}
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install invest-agent
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[plaid]"
+
+      - name: Restore encrypted state
+        run: |
+          if git fetch origin state:refs/remotes/origin/state 2>/dev/null; then
+            git show origin/state:state.enc > /tmp/state.enc
+            invest-agent state unpack --in /tmp/state.enc
+          elif [ -n "${{ secrets.PROFILE_YAML_B64 }}" ]; then
+            echo "${{ secrets.PROFILE_YAML_B64 }}" | base64 -d > config/profile.yaml
+          else
+            echo "::error::No origin/state branch or PROFILE_YAML_B64 secret found."
+            exit 1
+          fi
+
+      - name: Sync Plaid holdings & transactions
+        run: |
+          if [ "${{ inputs.refresh_plaid }}" = "true" ]; then
+            invest-agent sync --refresh
+          else
+            invest-agent sync
+          fi
+
+      - name: Scan Gmail for recent Fidelity/Vanguard trade confirmations
+        run: invest-agent scan-emails --days 7 || echo "Email scan warning (continuing)"
+
+      - name: Generate and email weekly report
+        run: |
+          if [ "${{ inputs.no_llm }}" = "true" ] || [ -z "${GEMINI_API_KEY}" ]; then
+            invest-agent report --no-llm
+          else
+            invest-agent report
+          fi
+
+      - name: Pack and push encrypted state to state branch
+        if: always()
+        run: |
+          if [ -f data/portfolio.db ]; then
+            invest-agent state pack --out /tmp/state.enc
+            rm -rf /tmp/state-repo
+            git clone --depth 1 --branch state "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/state-repo 2>/dev/null || (
+              mkdir -p /tmp/state-repo && cd /tmp/state-repo && git init -b state && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+            )
+            cd /tmp/state-repo
+            cp /tmp/state.enc state.enc
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.enc
+            if ! git diff --cached --quiet; then
+              git commit -m "Update encrypted portfolio state ($(date -u +%Y-%m-%d))"
+              git push -u origin state
+            fi
+          fi

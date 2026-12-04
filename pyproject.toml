@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invest-agent"
+version = "0.1.0"
+description = "Read-only personal investment analytics and multi-agent advisory flow"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "typer>=0.12",
+    "pyyaml>=6.0",
+    "pandas>=2.2",
+    "yfinance>=0.2.40",
+    "keyring>=25.0",
+    "python-dotenv>=1.0",
+    "requests>=2.31",
+    "google-genai>=1.0",
+    "cryptography>=42.0",
+    "markdown-it-py>=3.0",
+]
+
+[project.optional-dependencies]
+plaid = [
+    "plaid-python>=22.0",
+    "flask>=3.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+invest-agent = "invest_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

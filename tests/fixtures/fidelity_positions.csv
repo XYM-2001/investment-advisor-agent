@@ -1,0 +1,6 @@
+Account Number,Account Name,Symbol,Description,Quantity,Last Price,Last Price Change,Current Value,Today's Gain/Loss Dollar,Today's Gain/Loss Percent,Total Gain/Loss Dollar,Total Gain/Loss Percent,Percent Of Account,Cost Basis Total,Average Cost Basis,Type
+Z12345678,Individual Brokerage,VTI,VANGUARD TOTAL STOCK MARKET ETF,200,$280.00,+$1.50,$56000.00,+$300.00,+0.54%,+$10000.00,+21.74%,64.37%,$46000.00,$230.00,Cash
+Z12345678,Individual Brokerage,VXUS,VANGUARD TOTAL INTL STOCK ETF,500,$58.00,-$0.40,$29000.00,-$200.00,-0.68%,-$3500.00,-10.77%,33.33%,$32500.00,$65.00,Cash
+Z12345678,Individual Brokerage,SPAXX**,FIDELITY GOVERNMENT MONEY MARKET,,,,$2000.00,,,,,2.30%,,,Cash
+
+"The data and information in this spreadsheet is provided to you solely for your use."

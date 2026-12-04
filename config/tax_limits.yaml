@@ -1,0 +1,25 @@
+# IRS Retirement Contribution & Income Limits (verify yearly!)
+tax_year: 2026
+verify_note: "Verify IRS contribution and MAGI phase-out limits annually before acting."
+
+401k:
+  employee_deferral_limit: 24500
+  catch_up_age_50: 8000
+  total_415c_limit: 72000
+
+ira:
+  contribution_limit: 7500
+  catch_up_age_50: 1100
+  roth_magi_phaseout:
+    single:
+      start: 153000
+      end: 168000
+    married_filing_jointly:
+      start: 242000
+      end: 252000
+    married_filing_separately:
+      start: 0
+      end: 10000
+    head_of_household:
+      start: 153000
+      end: 168000

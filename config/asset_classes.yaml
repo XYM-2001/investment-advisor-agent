@@ -1,0 +1,462 @@
+# Asset class definitions, expense ratios, index families, and TLH substitute groups.
+# Substitutes must share a tlh_group AND have a DIFFERENT index_family to avoid
+# IRS substantially-identical wash-sale issues.
+
+tickers:
+  # --- US Total Market ---
+  VTI:
+    name: "Vanguard Total Stock Market ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_total
+    index_family: crsp_us_total
+  VTSAX:
+    name: "Vanguard Total Stock Market Index Admiral"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0004
+    is_broad_index: true
+    tlh_group: us_total
+    index_family: crsp_us_total
+  ITOT:
+    name: "iShares Core S&P Total U.S. Stock Market ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_total
+    index_family: sp_total_market
+  SPTM:
+    name: "SPDR Portfolio S&P 1500 Composite Stock Market ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_total
+    index_family: sp_1500
+  SCHB:
+    name: "Schwab U.S. Broad Market ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_total
+    index_family: dj_us_broad
+  FSKAX:
+    name: "Fidelity Total Market Index Fund"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.00015
+    is_broad_index: true
+    tlh_group: us_total
+    index_family: dj_us_total
+  FZROX:
+    name: "Fidelity ZERO Total Market Index Fund"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: true
+    tlh_group: us_total
+    index_family: fidelity_us_total
+
+  # --- US Large Cap / S&P 500 ---
+  VOO:
+    name: "Vanguard S&P 500 ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: sp_500
+  VFIAX:
+    name: "Vanguard 500 Index Fund Admiral"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0004
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: sp_500
+  FXAIX:
+    name: "Fidelity 500 Index Fund"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.00015
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: sp_500
+  IVV:
+    name: "iShares Core S&P 500 ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: sp_500
+  SPY:
+    name: "SPDR S&P 500 ETF Trust"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.000945
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: sp_500
+  VV:
+    name: "Vanguard Large-Cap ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0004
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: crsp_us_large
+  SCHX:
+    name: "Schwab U.S. Large-Cap ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: dj_us_large
+  VEXAX:
+    name: "Vanguard Extended Market Index Admiral"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0006
+    is_broad_index: true
+    tlh_group: us_extended
+    index_family: sp_completion
+
+  # --- International Stock ---
+  VXUS:
+    name: "Vanguard Total International Stock ETF"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0007
+    is_broad_index: true
+    tlh_group: intl_total
+    index_family: ftse_global_ex_us
+  VTIAX:
+    name: "Vanguard Total International Stock Index Admiral"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0011
+    is_broad_index: true
+    tlh_group: intl_total
+    index_family: ftse_global_ex_us
+  IXUS:
+    name: "iShares Core MSCI Total International Stock ETF"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0007
+    is_broad_index: true
+    tlh_group: intl_total
+    index_family: msci_acwi_ex_usa_imi
+  FTIHX:
+    name: "Fidelity Total International Index Fund"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0006
+    is_broad_index: true
+    tlh_group: intl_total
+    index_family: msci_acwi_ex_usa_imi
+  FZILX:
+    name: "Fidelity ZERO International Index Fund"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: true
+    tlh_group: intl_total
+    index_family: fidelity_intl
+  VEA:
+    name: "Vanguard FTSE Developed Markets ETF"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0006
+    is_broad_index: true
+    tlh_group: intl_dev
+    index_family: ftse_dev_ex_na
+  SCHF:
+    name: "Schwab International Equity ETF"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0006
+    is_broad_index: true
+    tlh_group: intl_dev
+    index_family: ftse_dev_ex_us
+  VWO:
+    name: "Vanguard FTSE Emerging Markets ETF"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0008
+    is_broad_index: true
+    tlh_group: intl_em
+    index_family: ftse_em
+
+  # --- Total World ---
+  VT:
+    name: "Vanguard Total World Stock ETF"
+    mix: {us_stock: 0.62, intl_stock: 0.38}
+    expense_ratio: 0.0007
+    is_broad_index: true
+    tlh_group: global_total
+    index_family: ftse_global_all_cap
+  VTWAX:
+    name: "Vanguard Total World Stock Index Admiral"
+    mix: {us_stock: 0.62, intl_stock: 0.38}
+    expense_ratio: 0.0010
+    is_broad_index: true
+    tlh_group: global_total
+    index_family: ftse_global_all_cap
+
+  # --- Bonds ---
+  BND:
+    name: "Vanguard Total Bond Market ETF"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_bond
+    index_family: bloomberg_us_agg_float
+  VBTLX:
+    name: "Vanguard Total Bond Market Index Admiral"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.0005
+    is_broad_index: true
+    tlh_group: us_bond
+    index_family: bloomberg_us_agg_float
+  AGG:
+    name: "iShares Core U.S. Aggregate Bond ETF"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_bond
+    index_family: bloomberg_us_agg
+  FXNAX:
+    name: "Fidelity U.S. Bond Index Fund"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.00025
+    is_broad_index: true
+    tlh_group: us_bond
+    index_family: bloomberg_us_agg
+  SCHZ:
+    name: "Schwab U.S. Aggregate Bond ETF"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+    tlh_group: us_bond
+    index_family: bloomberg_us_agg
+  BNDX:
+    name: "Vanguard Total International Bond ETF"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.0007
+    is_broad_index: true
+    tlh_group: intl_bond
+    index_family: bloomberg_global_ex_usd
+  SGOV:
+    name: "iShares 0-3 Month Treasury Bond ETF"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.0009
+    is_broad_index: true
+    tlh_group: us_treasury_short
+    index_family: ice_0_3m_treasury
+
+  # --- REIT ---
+  VNQ:
+    name: "Vanguard Real Estate ETF"
+    mix: {reit: 1.0}
+    expense_ratio: 0.0012
+    is_broad_index: true
+    tlh_group: us_reit
+    index_family: msci_us_reit
+  SCHH:
+    name: "Schwab U.S. REIT ETF"
+    mix: {reit: 1.0}
+    expense_ratio: 0.0007
+    is_broad_index: true
+    tlh_group: us_reit
+    index_family: dj_us_reit
+
+  # --- Cash / Money Market ---
+  SPAXX:
+    name: "Fidelity Government Money Market"
+    mix: {cash: 1.0}
+    expense_ratio: 0.0042
+    is_broad_index: true
+  FDRXX:
+    name: "Fidelity Government Cash Reserves"
+    mix: {cash: 1.0}
+    expense_ratio: 0.0034
+    is_broad_index: true
+  VMFXX:
+    name: "Vanguard Federal Money Market Fund"
+    mix: {cash: 1.0}
+    expense_ratio: 0.0011
+    is_broad_index: true
+  SWVXX:
+    name: "Schwab Value Advantage Money Fund"
+    mix: {cash: 1.0}
+    expense_ratio: 0.0034
+    is_broad_index: true
+  CASH:
+    name: "Cash / Settlement"
+    mix: {cash: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: true
+
+  # --- Vanguard Target Retirement Funds (approximate underlying splits) ---
+  VFORX:
+    name: "Vanguard Target Retirement 2040 Fund"
+    mix: {us_stock: 0.47, intl_stock: 0.31, bonds: 0.22}
+    expense_ratio: 0.0008
+    is_broad_index: true
+  VTIVX:
+    name: "Vanguard Target Retirement 2045 Fund"
+    mix: {us_stock: 0.51, intl_stock: 0.34, bonds: 0.15}
+    expense_ratio: 0.0008
+    is_broad_index: true
+  VFIFX:
+    name: "Vanguard Target Retirement 2050 Fund"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0008
+    is_broad_index: true
+  VFFVX:
+    name: "Vanguard Target Retirement 2055 Fund"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0008
+    is_broad_index: true
+  VTTSX:
+    name: "Vanguard Target Retirement 2060 Fund"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0008
+    is_broad_index: true
+  VLXVX:
+    name: "Vanguard Target Retirement 2065 Fund"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0008
+    is_broad_index: true
+  VSVNX:
+    name: "Vanguard Target Retirement 2070 Fund"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0008
+    is_broad_index: true
+
+  # --- Fidelity Freedom Index Funds (approximate underlying splits) ---
+  FBIFX:
+    name: "Fidelity Freedom Index 2040 Investor"
+    mix: {us_stock: 0.48, intl_stock: 0.32, bonds: 0.20}
+    expense_ratio: 0.0012
+    is_broad_index: true
+  FFIOX:
+    name: "Fidelity Freedom Index 2045 Investor"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0012
+    is_broad_index: true
+  FIPFX:
+    name: "Fidelity Freedom Index 2050 Investor"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0012
+    is_broad_index: true
+  FDEWX:
+    name: "Fidelity Freedom Index 2055 Investor"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0012
+    is_broad_index: true
+  FFIJX:
+    name: "Fidelity Freedom Index 2060 Investor"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0012
+    is_broad_index: true
+  FFIKX:
+    name: "Fidelity Freedom Index 2065 Investor"
+    mix: {us_stock: 0.54, intl_stock: 0.36, bonds: 0.10}
+    expense_ratio: 0.0012
+    is_broad_index: true
+
+  # --- Institutional 401(k) Trusts, Popular ETFs & Example Equities ---
+  VEMRX:
+    name: "Em Mkts Stk Inx Inst Plus"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0005
+    is_broad_index: true
+    tlh_group: intl_em
+    index_family: ftse_em
+  "M219":
+    name: "Instl 500 Index Trust"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0001
+    is_broad_index: true
+  "7553":
+    name: "Instl Ext Market Idx Tr"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+  "8561":
+    name: "Developed Mkts Idx Trust"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0004
+    is_broad_index: true
+  "7555":
+    name: "Inst Tot Bd Mkt Ix Tr"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.00025
+    is_broad_index: true
+  QQQM:
+    name: "Invesco NASDAQ 100 ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0015
+    is_broad_index: true
+    tlh_group: us_growth
+    index_family: nasdaq_100
+  AMD:
+    name: "Advanced Micro Devices Inc."
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: false
+  FNILX:
+    name: "Fidelity ZERO Large Cap Index Fund"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: true
+    tlh_group: us_large
+    index_family: fidelity_us_large
+  QQQ:
+    name: "Invesco QQQ Trust"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0020
+    is_broad_index: true
+    tlh_group: us_growth
+    index_family: nasdaq_100
+  SCHG:
+    name: "Schwab U.S. Large-Cap Growth ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0004
+    is_broad_index: true
+    tlh_group: us_growth
+    index_family: dj_us_large_growth
+  XLG:
+    name: "Invesco S&P 500 Top 50 ETF"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0020
+    is_broad_index: true
+    tlh_group: us_mega
+    index_family: sp_500_top_50
+  AMZN:
+    name: "Amazon.com Inc."
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: false
+  GOOG:
+    name: "Alphabet Inc. Class C"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: false
+  NVDA:
+    name: "NVIDIA Corporation"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: false
+  PANW:
+    name: "Palo Alto Networks Inc."
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0
+    is_broad_index: false
+
+# Institutional 401(k) Collective Investment Trusts (no public ticker symbol in Plaid)
+name_patterns:
+  - match: "instl 500 index"
+    ticker: "M219"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0001
+    is_broad_index: true
+  - match: "instl ext market"
+    ticker: "7553"
+    mix: {us_stock: 1.0}
+    expense_ratio: 0.0003
+    is_broad_index: true
+  - match: "developed mkts idx"
+    ticker: "8561"
+    mix: {intl_stock: 1.0}
+    expense_ratio: 0.0004
+    is_broad_index: true
+  - match: "inst tot bd mkt"
+    ticker: "7555"
+    mix: {bonds: 1.0}
+    expense_ratio: 0.00025
+    is_broad_index: true
