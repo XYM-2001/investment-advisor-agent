@@ -207,6 +207,7 @@ invest-agent report
 | | `invest-agent pending list\|remove\|clear` | Inspect or cancel active pending orders. |
 | **Analysis & AI** | `invest-agent analyze` | Print the full deterministic `AnalysisBundle` JSON (0 LLM calls). |
 | | `invest-agent report [--no-llm] [--sync]` | Write `reports/YYYY-MM-DD.md` + `reports/latest.md` and dispatch email/push notifications. |
+| | `invest-agent send-report [--path FILE]` | Email an existing Markdown report (`reports/latest.md`) as mobile-friendly HTML via SMTP/ntfy. |
 | | `invest-agent research <TICKER>` | Run Bull/Bear/Judge analysis for a single stock/ETF using `yfinance` + SEC EDGAR. |
 | | `invest-agent alerts` | Zero-LLM threshold checks (watchlist moves, drift bands, TLH, contribution pace). |
 | **Automation** | `invest-agent autorun [--force-report]` | Self-healing scheduled entrypoint (lockfile + catch-up state). |

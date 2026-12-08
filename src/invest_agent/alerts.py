@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import html
 import os
+import re
 import shutil
 import smtplib
 import subprocess
@@ -225,11 +226,15 @@ def notify_report_ready(
 ) -> str | None:
     """Send the full formatted report via SMTP (Gmail) and/or a short summary via ntfy.sh."""
     channels: list[str] = []
-    report_label = bundle.as_of if bundle else report_path.stem
+    md_text = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+    if bundle is not None:
+        report_label = bundle.as_of
+    else:
+        m = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", md_text[:200])
+        report_label = m.group(1) if m else report_path.stem
 
     if settings.smtp_host and settings.smtp_to:
         try:
-            md_text = report_path.read_text(encoding="utf-8")
             html_body = _markdown_to_html(md_text)
             send_email_message(
                 settings,

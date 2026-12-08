@@ -301,6 +301,26 @@ def report_cmd(
     typer.echo("Reminder: Not financial advice.")
 
 
+@app.command("send-report")
+def send_report_cmd(
+    path: Optional[Path] = typer.Option(None, "--path", "-p", help="Report file to email (defaults to reports/latest.md)."),
+) -> None:
+    """Email an existing Markdown report (default: reports/latest.md) as formatted HTML via SMTP/ntfy."""
+    settings, _ = _get_store_and_settings()
+    target = path or (settings.reports_dir / "latest.md")
+    if not target.exists():
+        typer.echo(f"Error: Report file not found: {target}", err=True)
+        raise typer.Exit(code=1)
+    res = notify_report_ready(settings, target, bundle=None)
+    if not res:
+        typer.echo("No notification channel configured (set SMTP_* or NTFY_URL).")
+        return
+    if "error" in res:
+        typer.echo(f"Error sending report: {res}", err=True)
+        raise typer.Exit(code=1)
+    typer.echo(f"Notification sent: {res}")
+
+
 @app.command("test-email")
 def test_email_cmd(
     send_latest_report: bool = typer.Option(

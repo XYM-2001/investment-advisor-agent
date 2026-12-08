@@ -142,7 +142,14 @@ powershell -ExecutionPolicy Bypass -File scripts\register_tasks.ps1
 - Exits in `< 1s` doing nothing when a report is not yet due (`data/autorun.lock` + SQLite state prevent duplicate emails).
 - Logs every run to `data/autorun.log`.
 
-### Option B — Optional Private Cloud Runner (GitHub Actions)
+### Option B — Antigravity Remote Agents (Cloud AGY, Recommended for Always-On / Mobile)
+Included with Google AI Pro/Ultra personal accounts ($0 extra cost) and accessible from your phone at [antigravity.google.com](https://antigravity.google.com):
+1. This repository includes `.agents/environment.json` (auto-installs `invest-agent[plaid]`) and `.agents/skills/weekly-portfolio-report/SKILL.md` (teaches the Remote Agent to run deterministic analytics, polish `reports/latest.md` using its own frontier model, and email via `invest-agent send-report`).
+2. Create a **Remote Project** in Antigravity, attach your repository, and upload `config/profile.yaml` under **Project Settings → Resources → Upload files** (mounts persistently at `/home/antigravity/upload/profile.yaml`).
+3. Run `scripts\copy_remote_env.ps1` locally to copy your `KEY=VALUE` environment variables (including Plaid tokens) to your clipboard without echoing secrets, and paste (`Ctrl+V`) into **Project Settings → Environment → Environment variables**.
+4. Open a chat in the Remote Project and use `/automation` to schedule weekly runs (e.g., Sundays 8:30 AM `America/Los_Angeles`).
+
+### Option C — Optional Private Cloud Runner (GitHub Actions)
 A workflow template is included at `.github/workflows/weekly-report.yml` along with `scripts/setup_github_actions.ps1`:
 - Stores `data/portfolio.db`, `config/profile.yaml`, and latest reports inside a **Fernet-encrypted `state.enc` archive** on a separate orphan `state` branch in a **private** repository.
 - Uses `LLM_BACKEND=gemini_api` with `GEMINI_API_KEY` (automatically falls back to `--no-llm` deterministic tables if no API key is provided).

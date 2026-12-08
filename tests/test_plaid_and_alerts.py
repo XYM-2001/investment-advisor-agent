@@ -91,6 +91,15 @@ def test_gmail_smtp_report_email_strips_app_password_spaces(tmp_path: Path):
     assert html_part is not None
     assert "<table>" in html_part.get_content()
 
+    # latest.md extracts the date from the Markdown header instead of using "latest"
+    latest_file = tmp_path / "latest.md"
+    latest_file.write_text("# Portfolio Report — 2026-12-07\n\nBody\n", encoding="utf-8")
+    with patch("invest_agent.alerts.smtplib.SMTP", return_value=mock_smtp):
+        res2 = notify_report_ready(settings, latest_file, bundle=None)
+    assert res2 == "smtp"
+    sent_msg2 = mock_smtp.send_message.call_args[0][0]
+    assert sent_msg2["Subject"] == "Invest Agent Report — 2026-12-07"
+
 
 def test_plaid_provider_real_models_filtering_and_cache():
     fake_client = MagicMock()
