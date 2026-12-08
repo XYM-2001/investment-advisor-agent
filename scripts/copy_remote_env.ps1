@@ -65,4 +65,7 @@ foreach ($kv in $RemoteVars.GetEnumerator()) {
 Write-Host "Copied $($ExportedNames.Count) environment variables to your clipboard (nothing printed)."
 Write-Host "Included keys: $($ExportedNames -join ', ')"
 Write-Host ""
-Write-Host "Next: In Antigravity -> Remote Project Settings -> Environment -> Environment variables, press Ctrl+V."
+Write-Host "Next: In Antigravity -> Remote Project Settings -> Environment -> + Add variable:"
+Write-Host "  Name:  Invest Agent Env"
+Write-Host "  Key:   INVEST_AGENT_ENV"
+Write-Host "  Value: Press Ctrl+V (multiline), then click Save Variable"

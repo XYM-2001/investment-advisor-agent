@@ -16,12 +16,12 @@ Use this skill whenever asked to run or schedule the weekly investment advisory 
 ## Step-by-Step Procedure
 
 ### 1. Preflight Check
-Verify that `invest-agent` is installed and that `INVEST_AGENT_PROFILE` points to an existing profile file (typically `/home/antigravity/upload/profile.yaml`):
+Verify that `invest-agent` is installed and that your uploaded `profile.yaml` and environment variables (`INVEST_AGENT_ENV` or individual vars) load cleanly (never print any secret values):
 ```bash
 which invest-agent
-test -f "${INVEST_AGENT_PROFILE:-config/profile.yaml}" && echo "PROFILE_OK" || echo "PROFILE_MISSING"
+python3 -c "from invest_agent.config import load_settings; s=load_settings(); print('PROFILE_OK' if not s.using_example_profile else 'PROFILE_MISSING')"
 ```
-If `invest-agent` is missing, install it with `pip install -e ".[plaid]"`. If `PROFILE_MISSING`, stop and ask the user to upload `profile.yaml` under **Project Settings -> Resources -> Upload files** and set `INVEST_AGENT_PROFILE=/home/antigravity/upload/profile.yaml`.
+If `invest-agent` is missing, install it with `pip install -e ".[plaid]"`. If `PROFILE_MISSING`, stop and ask the user to upload `profile.yaml` under **Project Settings -> Resources -> Upload files** and set `INVEST_AGENT_PROFILE=/home/antigravity/upload/profile.yaml` (directly or inside `INVEST_AGENT_ENV`).
 
 ### 2. Sync Data & Scan Broker Confirmations
 Run the read-only sync and email confirmation scanner:

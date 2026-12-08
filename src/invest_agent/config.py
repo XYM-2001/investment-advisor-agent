@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -59,6 +60,9 @@ def _load_yaml(path: Path) -> dict[str, Any]:
 
 def load_settings(root: Path | None = None) -> Settings:
     base = root or project_root()
+    env_bundle = os.environ.get("INVEST_AGENT_ENV", "").strip()
+    if env_bundle:
+        load_dotenv(stream=io.StringIO(env_bundle), override=False)
     env_path = base / ".env"
     if env_path.exists():
         load_dotenv(env_path, override=False)

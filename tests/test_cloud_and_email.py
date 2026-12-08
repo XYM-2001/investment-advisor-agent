@@ -35,6 +35,20 @@ def test_secrets_env_override_and_no_keyring_fallback(monkeypatch: pytest.Monkey
     assert get_secret("plaid_access_token:fidelity") is None
 
 
+def test_multiline_invest_agent_env_bundle(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    monkeypatch.delenv("PLAID_ACCESS_TOKEN_FIDELITY", raising=False)
+    monkeypatch.delenv("SMTP_USER", raising=False)
+    monkeypatch.delenv("LLM_BACKEND", raising=False)
+    monkeypatch.setenv(
+        "INVEST_AGENT_ENV",
+        "PLAID_ACCESS_TOKEN_FIDELITY=tok-bundle-123\nSMTP_USER=bundle@example.com\nLLM_BACKEND=none\n",
+    )
+    settings = load_settings(root=tmp_path)
+    assert settings.smtp_user == "bundle@example.com"
+    assert settings.llm_backend == "none"
+    assert get_secret("plaid_access_token:fidelity") == "tok-bundle-123"
+
+
 def test_state_crypto_roundtrip_wrong_key_and_path_traversal(tmp_path: Path):
     src_root = tmp_path / "src_root"
     (src_root / "data").mkdir(parents=True)
